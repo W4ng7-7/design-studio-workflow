@@ -1,5 +1,7 @@
 # design-studio-workflow · 设计师协作工作流 skill
 
+> 不装 DSH，只想把提示词复制到别的 AI 里用？同一套思想的跨平台版在这里：[**universal-ai-workflow**](https://github.com/W4ng7-7/universal-ai-workflow)（覆盖设计、写作、研究、代码、策划等所有任务）。两者互不替换：本仓库是设计专用的 DSH 插件，那一版不依赖任何平台。
+
 一套给 DeepSeek Harness（DSH）用的中文设计协作 skill。它不替你指定某个出图模型，也不绑某个软件；它规定的是**你和 AI 如何从一个很长的需求聊法，一步步走到世界顶尖标准的成品，并逐件被你验收**。
 
 > 核心：**先懂 → 再问 → 逐件做 → 你定稿**。
