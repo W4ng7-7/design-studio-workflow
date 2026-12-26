@@ -28,33 +28,60 @@
 
 ```text
 design-studio-workflow/
-├── SKILL.md                              # 主指令：入口与完整流程
+├── package.json                          # 插件清单：dsh.bundle 指向 cordis.patch.yml
+├── cordis.patch.yml                      # 组合包声明：把本插件插进 DSH 的加载栈
+├── lib/
+│   └── index.js                          # Host 半边：把 skills/ 注册进 ctx.skills
 ├── README.md                             # 本文件
-├── references/
-│   ├── question-playbook.md              # 三层信息、覆盖地图、一次一问、理解门槛
-│   ├── plan-patterns.md                  # 计划表结构、拆步原则、各类设计骨架
-│   ├── quality-bar.md                    # “世界顶尖”的可验收标准、P0/P1/P2 自检、类别红线
-│   └── review-and-series.md              # 展示、接反馈、修订、定稿、定标卡、系列终审
-├── assets/
-│   ├── brief-template.md                 # 01-需求底稿.md
-│   ├── plan-template.md                  # 02-工作计划.md（顶部状态栏）
-│   ├── qa-log-template.md                # 03-问答与决策.md
-│   ├── review-log-template.md            # 04-制作与评审.md
-│   ├── golden-standard-template.md       # 05-定标卡.md（首件成品定稿后）
-│   └── delivery-checklist-template.md    # 交付清单.md
-└── examples/
-    └── walkthrough.md                    # 一整套虚构往返示例：从长口述到交付
+└── skills/
+    └── design-studio-workflow/
+        ├── SKILL.md                      # 主指令：入口与完整流程
+        ├── references/
+        │   ├── question-playbook.md      # 三层信息、覆盖地图、一次一问、理解门槛
+        │   ├── plan-patterns.md          # 计划表结构、拆步原则、各类设计骨架
+        │   ├── quality-bar.md            # “世界顶尖”的可验收标准、P0/P1/P2 自检、类别红线
+        │   └── review-and-series.md      # 展示、接反馈、修订、定稿、定标卡、系列终审
+        ├── assets/
+        │   ├── brief-template.md         # 01-需求底稿.md
+        │   ├── plan-template.md          # 02-工作计划.md（顶部状态栏）
+        │   ├── qa-log-template.md        # 03-问答与决策.md
+        │   ├── review-log-template.md    # 04-制作与评审.md
+        │   ├── golden-standard-template.md  # 05-定标卡.md（首件成品定稿后）
+        │   └── delivery-checklist-template.md  # 交付清单.md
+        └── examples/
+            └── walkthrough.md            # 一整套虚构往返示例：从长口述到交付
 ```
 
 主指令按需加载参考文件，不会把全部文档一次塞进上下文。模板由执行者复制到**项目目录**，不要写回本 skill 目录。
 
 ## 怎么装
 
-本包是纯指令 + Markdown 模板，无脚本、无第三方依赖。DSH 会扫描用户级 `~/.dsh/skills/<name>/SKILL.md`（Windows 即 `%USERPROFILE%\.dsh\skills\design-studio-workflow\`）。手动安装时把整个 `design-studio-workflow` 文件夹**直接**复制进去，不能多套一层“新建文件夹”。项目专用可放 `<项目根>/.dsh/skills/design-studio-workflow/`（也支持 `.agents/skills/`）。
+两种方式，二选一。
+
+**一、作为 DSH 插件安装（推荐，可一键更新）**
+
+本仓库根目录是标准 DSH 插件包：`package.json` 里用 `dsh.bundle` 声明组合包，`cordis.patch.yml` 负责把插件插进加载栈，`lib/index.js` 在启动时把 `skills/` 注册进 DSH 的 skill 目录。纯指令包，无第三方依赖、无前端半边。
+
+- 桌面版：设置 → 插件 → 从 GitHub 仓库安装，填 `W4ng7-7/design-studio-workflow`
+- 命令行：`dsh plugin --profile desktop add github:W4ng7-7/design-studio-workflow`
+
+装完重启 DSH（或重开一个会话）生效。以后仓库更新了，在插件页点更新即可。
+
+**二、当作纯 skill 手动安装（不装插件也能用）**
+
+DSH 会扫描用户级 `~/.dsh/skills/<name>/SKILL.md`（Windows 即 `%USERPROFILE%\.dsh\skills\design-studio-workflow\`）。把本仓库的 **`skills/design-studio-workflow/`** 整个文件夹复制进去，目录名保持 `design-studio-workflow`，不能多套一层“新建文件夹”。项目专用可放 `<项目根>/.dsh/skills/design-studio-workflow/`（也支持 `.agents/skills/`）。
 
 ```text
 ~/.dsh/skills/design-studio-workflow/
+├── SKILL.md
+├── references/
+├── assets/
+└── examples/
 ```
+
+> 注意：只复制插件仓库根目录是不行的——根目录没有 SKILL.md。要的是 `skills/` 底下那一层。
+
+两种方式都装时，以你手动装的那份为准（随包提供的 rank 排在用户自装之后）。
 
 安装/更新后在新的会话里使用；如果 DSH 已运行且没有立刻识别，重新打开会话或重启应用后再试。可以在对话里直接说：
 
@@ -91,6 +118,7 @@ design-studio-workflow/
 
 ## 修改与版本
 
-- 改流程：优先改 `SKILL.md`（硬规则与顺序）和对应 `references/`；改表单改 `assets/`。保持 `SKILL.md` 的 YAML frontmatter `name`（小写 kebab-case）和 `description`（触发条件，尽量控制在约 500 字符内）有效。
-- 改完源目录后同步复制到安装目录，并在新会话验证加载。若扩展触发词或改变流程，记得更新本 README 与示例。
-- 版本：v0.1.0 · 2026-12-26 · 初版。
+- 改流程：优先改 `skills/design-studio-workflow/SKILL.md`（硬规则与顺序）和对应 `references/`；改表单改 `assets/`。保持 `SKILL.md` 的 YAML frontmatter `name`（小写 kebab-case）和 `description`（触发条件，尽量控制在约 500 字符内）有效。
+- 改装配：`package.json` 的 `dsh.bundle.patch`、`cordis.patch.yml` 的 `id`/`name`、`lib/index.js` 的 `PROVIDER` 三者必须一致，否则插件装上了也注册不出 skill。
+- 新增第二个 skill：在 `skills/` 下再放一个含 `SKILL.md` 的目录即可，无需改代码。
+- 版本：v0.2.0 · 2026-12-27 · 改为 DSH 插件包（加 `package.json` / `cordis.patch.yml` / `lib/index.js`，技能本体移入 `skills/`）；v0.1.0 · 2026-12-26 · 初版纯 skill 目录。

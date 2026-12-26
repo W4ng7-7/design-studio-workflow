@@ -1,0 +1,5 @@
+# design-studio-workflow：Host 半边，把插件自带的 skills/ 注册进 DSH 的 skill 目录（ctx.skills）。
+# id 是插件短 id，name 必须与 package.json 的 name 一致。
+- insert:
+    - id: design-studio-workflow
+      name: 'design-studio-workflow'

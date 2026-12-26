@@ -1,0 +1,40 @@
+{
+  "name": "design-studio-workflow",
+  "version": "0.2.0",
+  "description": "设计工作室协作流程 Skill（DeepSeek Harness 插件）：先通读资料、出计划表、一次一问、逐件做到用户定稿。纯指令包，无依赖。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "skills",
+    "design",
+    "workflow"
+  ],
+  "author": "W4ng7-7",
+  "homepage": "https://github.com/W4ng7-7/design-studio-workflow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/W4ng7-7/design-studio-workflow.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
